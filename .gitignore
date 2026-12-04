@@ -14,6 +14,9 @@ frontend/dist/
 .DS_Store
 Thumbs.db
 
+# 本地 AI 工作区数据（不属于项目源码）
+.workbuddy-ai/
+
 # 爬虫临时/探测文件（如本仓库开发期使用的探针脚本）
 _probe_*.py
 _probe_*.ps1
