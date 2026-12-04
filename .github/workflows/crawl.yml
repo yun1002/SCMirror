@@ -79,18 +79,17 @@ jobs:
         run: |
           git config user.name "seacloud-mirror-bot"
           git config user.email "bot@seacloud-mirror.local"
-          git add -A data/ frontend/public/sitemap.xml frontend/public/robots.txt
+          # 一次性收集本次运行产生的全部产物，只提交、只推送一次。
+          # 原因：Cloudflare Pages 同一项目同时只允许一个构建，若一次 run 连续推两次，
+          # 两个部署会撞车，后一个以「failed in 0s」被打回。
+          git add -A data/ \
+                     frontend/public/sitemap.xml \
+                     frontend/public/robots.txt \
+                     frontend/public/data/
           if git diff --cached --quiet; then
             echo "无变更，跳过提交"
-          else
-            git commit -m "chore: 每日自动同步三站数据 ($(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M'))"
-            git pull --rebase origin main || true
-            git push origin main
+            exit 0
           fi
-          git add -A
-          if git diff --cached --quiet; then
-            echo "已完成"
-          else
-            git commit -m "chore: 数据推送状态更新" || echo "无变更"
-            git push origin main || true
-          fi
+          git commit -m "chore: 每日自动同步三站数据 ($(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M'))"
+          git pull --rebase origin main || true
+          git push origin main
