@@ -81,6 +81,7 @@ function wrap(title, description, body, url) {
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="index,follow" />
+<meta name="baidu-site-verification" content="codeva-2QZq98wkZF" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${esc(url)}" />
