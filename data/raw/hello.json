@@ -1,1 +1,1 @@
-{"source":"hello","crawled_at":"2027-01-02 06:16:02","items":[],"warnings":["未找到 items 数据（页面结构可能变化）"]}
+{"source":"hello","crawled_at":"2027-01-03 04:46:14","items":[],"warnings":["首页抓取失败: SSLError: HTTPSConnectionPool(host='hellowindows.cn', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1018)')))"]}
